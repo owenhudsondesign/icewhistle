@@ -57,6 +57,14 @@ nicer", use a neutral. Specifically:
 - A category badge labels; it does not act. Neutral.
 - A tag listing a feature is not a button. Neutral.
 
+## On marketing pages
+
+The landing page has no emergency action on it, so red there is the call to
+action that leads into the app, repeated as the page scrolls. That is one
+meaning repeated, not several competing, which is what the rule is actually
+about. Feature cards, statistics and badges are neutral for the same reason
+they are neutral in the app: they encode nothing.
+
 ## What is deliberately unchanged
 
 The typeface. Plus Jakarta Sans covers the thirty languages the app ships,

@@ -369,9 +369,9 @@ export function EmergencyContactsManager() {
       )}
 
       {/* Privacy Note */}
-      <div className="flex items-start gap-2 p-3 rounded-[8px] bg-[#84CC16]/10 border border-[#84CC16]/20">
-        <Shield className="h-4 w-4 text-[#84CC16] mt-0.5 flex-shrink-0" />
-        <p className="text-xs text-[#84CC16] break-words">{t.privacyNote}</p>
+      <div className="flex items-start gap-2 p-3 rounded-[8px] bg-[#00A6B4]/10 border border-[#00A6B4]/20">
+        <Shield className="h-4 w-4 text-[#00A6B4] mt-0.5 flex-shrink-0" />
+        <p className="text-xs text-[#00A6B4] break-words">{t.privacyNote}</p>
       </div>
     </div>
   )

@@ -50,7 +50,13 @@ beforeEach(() => {
   startRecording.mockResolvedValue(true)
 })
 
-afterEach(() => vi.clearAllMocks())
+afterEach(() => {
+  // Discard any timer still pending from a test that used fake timers, so a
+  // deferred router.push cannot fire during the next test.
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  vi.clearAllMocks()
+})
 
 describe('visibility', () => {
   it('renders nothing when closed', () => {
@@ -139,7 +145,6 @@ describe('starting a video recording', () => {
     await vi.advanceTimersByTimeAsync(600)
 
     expect(push).toHaveBeenCalledWith('/encounter')
-    vi.useRealTimers()
   })
 
   it('stays on the camera step when recording fails to start', async () => {

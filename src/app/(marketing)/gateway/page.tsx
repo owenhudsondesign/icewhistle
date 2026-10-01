@@ -148,6 +148,7 @@ export default function GatewayPage() {
       {/* Language selector - shows primary languages with current selection */}
       <div className="absolute top-4 right-4 z-20">
         <select
+          aria-label="Select language"
           value={PRIMARY_LANGUAGES.includes(language as typeof PRIMARY_LANGUAGES[number]) ? language : 'en'}
           onChange={(e) => setLanguage(e.target.value as Language)}
           className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#00A6B4]"

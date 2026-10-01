@@ -114,7 +114,7 @@ export function AlertContactsButton({
         <Link href="/emergency-contacts" className={`block ${className}`}>
           <Button
             variant="outline"
-            className="w-full h-12 rounded-[8px] border-dashed border-[#FF8C42]/50 text-[#FF8C42] hover:bg-[#FF8C42]/10"
+            className="w-full h-12 rounded-[8px] border-dashed border-[#00A6B4]/50 text-[#00A6B4] hover:bg-[#00A6B4]/10"
           >
             <Users className="h-4 w-4 mr-2 flex-shrink-0" />
             <span className="line-clamp-1">{t.noContacts}</span>
@@ -125,16 +125,16 @@ export function AlertContactsButton({
 
     return (
       <Link href="/emergency-contacts" className={`block ${className}`}>
-        <div className="p-4 rounded-[12px] bg-[#FF8C42]/10 border border-[#FF8C42]/30 hover:bg-[#FF8C42]/20 transition-colors cursor-pointer">
+        <div className="p-4 rounded-[12px] bg-[#00A6B4]/10 border border-[#00A6B4]/30 hover:bg-[#00A6B4]/20 transition-colors cursor-pointer">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-[#FF8C42]/20 flex items-center justify-center flex-shrink-0">
-              <Users className="h-6 w-6 text-[#FF8C42]" />
+            <div className="w-12 h-12 rounded-full bg-[#00A6B4]/20 flex items-center justify-center flex-shrink-0">
+              <Users className="h-6 w-6 text-[#00A6B4]" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-[#FF8C42] text-sm leading-tight break-words">{t.noContacts}</p>
+              <p className="font-semibold text-[#00A6B4] text-sm leading-tight break-words">{t.noContacts}</p>
               <p className="text-xs text-muted-foreground leading-tight break-words mt-0.5">{t.noContactsDesc}</p>
             </div>
-            <ChevronRight className="h-5 w-5 text-[#FF8C42] flex-shrink-0" />
+            <ChevronRight className="h-5 w-5 text-[#00A6B4] flex-shrink-0" />
           </div>
         </div>
       </Link>
@@ -147,7 +147,7 @@ export function AlertContactsButton({
       <Button
         onClick={handleAlert}
         disabled={status !== 'idle'}
-        className={`w-full h-12 rounded-[8px] bg-[#FF8C42] hover:bg-[#FF8C42]/90 text-white ${className}`}
+        className={`w-full h-12 rounded-[8px] bg-[#00A6B4] hover:bg-[#00A6B4]/90 text-white ${className}`}
       >
         {status === 'locating' ? (
           <>
@@ -173,7 +173,7 @@ export function AlertContactsButton({
     <button
       onClick={handleAlert}
       disabled={status !== 'idle'}
-      className={`w-full p-4 rounded-[12px] bg-[#FF8C42] hover:bg-[#FF8C42]/90 text-white transition-colors disabled:opacity-70 ${className}`}
+      className={`w-full p-4 rounded-[12px] bg-[#00A6B4] hover:bg-[#00A6B4]/90 text-white transition-colors disabled:opacity-70 ${className}`}
     >
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">

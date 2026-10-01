@@ -124,7 +124,7 @@ export function LocalHotlineBanner({
                     </span>
                   )}
                   {hotline.hours === '24/7' && (
-                    <span className="px-2 py-0.5 bg-[#84CC16]/10 text-[#84CC16] text-[10px] font-semibold rounded-full">
+                    <span className="px-2 py-0.5 bg-[#00A6B4]/10 text-[#00A6B4] text-[10px] font-semibold rounded-full">
                       24/7
                     </span>
                   )}

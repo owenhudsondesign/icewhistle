@@ -256,8 +256,8 @@ export function RecordingModal({
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div className="card-glass p-8 max-w-sm w-full text-center">
-          <div className="w-16 h-16 rounded-full bg-[#84CC16]/20 flex items-center justify-center mx-auto mb-4">
-            <Shield className="h-8 w-8 text-[#84CC16]" strokeWidth={2} />
+          <div className="w-16 h-16 rounded-full bg-[#00A6B4]/20 flex items-center justify-center mx-auto mb-4">
+            <Shield className="h-8 w-8 text-[#00A6B4]" strokeWidth={2} aria-hidden="true" />
           </div>
           <h2 className="text-title mb-2">{t.saved}</h2>
           <p className="text-caption text-muted-foreground">{t.savedDesc}</p>
@@ -290,7 +290,7 @@ export function RecordingModal({
           <div className="space-y-3">
             <Button
               onClick={handleSaveAndContinue}
-              className="w-full h-12 text-body bg-[#84CC16] hover:bg-[#84CC16]/90 text-white rounded-[8px] press-scale"
+              className="w-full h-12 text-body bg-[#00A6B4] hover:bg-[#00A6B4]/90 text-white rounded-[8px] press-scale"
             >
               <Download className="h-5 w-5 mr-2" strokeWidth={2} />
               {t.saveAndContinue}

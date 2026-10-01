@@ -89,13 +89,13 @@ export default function SupportPage() {
         {/* Privacy & trust */}
         <div className="mb-8">
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            <Shield className="h-5 w-5 text-[#84CC16]" />
+            <Shield className="h-5 w-5 text-[#00A6B4]" />
             {support.privacyTrust}
           </h2>
           <ul className="space-y-2">
             {trustItems.map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm">
-                <span className="text-[#84CC16] mt-0.5">✓</span>
+                <span className="text-[#00A6B4] mt-0.5">✓</span>
                 <span>{item}</span>
               </li>
             ))}

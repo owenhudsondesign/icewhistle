@@ -216,7 +216,7 @@ export default function ShopPage() {
 
             {/* Product Info */}
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#84CC16]/10 text-[#84CC16] rounded-full text-sm font-medium mb-4">
+              <span className="inline-flex items-center gap-2 px-3 py-1 bg-muted text-muted-foreground rounded-full text-sm font-medium mb-4">
                 <Recycle className="h-4 w-4" />
                 100% Recycled Ocean Plastic
               </span>
@@ -244,9 +244,9 @@ export default function ShopPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t.emailPlaceholder}
-                    className="flex-1 px-4 py-3 bg-white/10 border border-white/10 rounded-full text-white placeholder:text-white/40 focus:outline-none focus:border-[#DC2626]"
+                    className="flex-1 px-4 py-3 bg-white/10 border border-white/10 rounded-full text-white placeholder:text-white/55 focus:outline-none focus:border-[#DC2626]"
                   />
-                  <Button className="bg-[#DC2626] hover:bg-[#DC2626]/90 rounded-full px-6">
+                  <Button className="bg-[#DC2626] hover:bg-[#DC2626]/90 text-white rounded-full px-6">
                     {t.notify}
                   </Button>
                 </div>
@@ -258,7 +258,7 @@ export default function ShopPage() {
                 <ul className="space-y-2">
                   {[t.includesItem1, t.includesItem2, t.includesItem3, t.includesItem4].map((item, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm">
-                      <Check className="h-4 w-4 text-[#84CC16]" />
+                      <Check className="h-4 w-4 text-[#00A6B4]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -331,7 +331,7 @@ export default function ShopPage() {
               { label: t.specColor, value: t.specColorValue },
             ].map((spec, i) => (
               <div key={i} className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                <p className="text-xs text-white/40 mb-1">{spec.label}</p>
+                <p className="text-xs text-white/55 mb-1">{spec.label}</p>
                 <p className="text-sm font-medium">{spec.value}</p>
               </div>
             ))}

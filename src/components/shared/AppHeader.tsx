@@ -183,9 +183,9 @@ export function AppHeader() {
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {mounted && isDark ? (
-                <Sun className="h-5 w-5 text-[#FF8C42]" strokeWidth={2} />
+                <Sun className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <Moon className="h-5 w-5 text-[#7C3AED]" strokeWidth={2} />
+                <Moon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               )}
             </Button>
           </div>

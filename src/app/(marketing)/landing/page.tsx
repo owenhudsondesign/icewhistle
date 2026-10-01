@@ -246,8 +246,7 @@ export default function LandingPage() {
         {/* Animated Background */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#DC2626]/20 rounded-full blur-[128px] animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#00A6B4]/20 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: '1s' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7C3AED]/10 rounded-full blur-[128px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.03] rounded-full blur-[128px]" />
         </div>
 
         {/* Grid Pattern Overlay */}
@@ -262,7 +261,7 @@ export default function LandingPage() {
         <div className="relative z-10 container mx-auto px-6 text-center">
           {/* Animated Language Tag */}
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full border border-white/10 mb-8">
-            <Globe className="h-4 w-4 text-[#00A6B4]" />
+            <Globe className="h-4 w-4 text-white/50" aria-hidden="true" />
             <span className="text-sm text-white/70 transition-all duration-300">
               {heroTranslations[currentIndex].lang}
             </span>
@@ -293,7 +292,7 @@ export default function LandingPage() {
           </div>
 
           {/* Trust Indicators */}
-          <div className="mt-16 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-sm text-white/40 px-4">
+          <div className="mt-16 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-sm text-white/55 px-4">
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4" />
               <span>{t.anonymous}</span>
@@ -329,19 +328,16 @@ export default function LandingPage() {
             {[
               {
                 icon: Shield,
-                color: '#84CC16',
                 title: t.knowYourRights,
                 description: t.knowYourRightsDesc
               },
               {
                 icon: Users,
-                color: '#FF8C42',
                 title: t.communityAlerts,
                 description: t.communityAlertsDesc
               },
               {
                 icon: Lock,
-                color: '#00A6B4',
                 title: t.privacyFirst,
                 description: t.privacyFirstDesc
               }
@@ -350,11 +346,8 @@ export default function LandingPage() {
                 key={i}
                 className="group p-6 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-white/10 hover:bg-white/[0.04] transition-all duration-300"
               >
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-                  style={{ backgroundColor: `${feature.color}20` }}
-                >
-                  <feature.icon className="h-7 w-7" style={{ color: feature.color }} />
+                <div className="w-14 h-14 rounded-2xl bg-white/[0.06] flex items-center justify-center mb-6">
+                  <feature.icon className="h-7 w-7 text-white/70" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
                 <p className="text-white/60 leading-relaxed">{feature.description}</p>
@@ -372,7 +365,7 @@ export default function LandingPage() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
-              <span className="inline-block px-4 py-2 bg-[#DC2626]/10 text-[#DC2626] rounded-full text-sm font-semibold mb-6">
+              <span className="inline-block px-4 py-2 bg-white/[0.06] text-white/70 rounded-full text-sm font-semibold mb-6">
                 {t.supportTheCause}
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6">
@@ -396,8 +389,8 @@ export default function LandingPage() {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-3 text-white/40">
-                <Heart className="h-5 w-5 text-[#DC2626]" />
+              <div className="flex items-center gap-3 text-white/55">
+                <Heart className="h-5 w-5 text-white/50" aria-hidden="true" />
                 <span>{t.profitsSupport}</span>
               </div>
             </div>
@@ -437,7 +430,7 @@ export default function LandingPage() {
               { value: '0', label: t.dataCollected },
             ].map((stat, i) => (
               <div key={i}>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-black text-[#DC2626] mb-2">{stat.value}</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2">{stat.value}</div>
                 <div className="text-white/60 text-sm sm:text-base">{stat.label}</div>
               </div>
             ))}
@@ -475,14 +468,14 @@ export default function LandingPage() {
               height={28}
               className="h-6 w-auto opacity-50"
             />
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-white/40">
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-white/55">
               <Link href="/" className="hover:text-white transition-colors">{t.app}</Link>
               <Link href="/shop" className="hover:text-white transition-colors">{t.shop}</Link>
               <Link href="/transparency" className="hover:text-white transition-colors">{t.transparency}</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">{t.privacy}</Link>
               <Link href="/terms" className="hover:text-white transition-colors">{t.terms}</Link>
             </div>
-            <div className="text-sm text-white/40">
+            <div className="text-sm text-white/55">
               {t.builtWithSolidarity}
             </div>
           </div>
