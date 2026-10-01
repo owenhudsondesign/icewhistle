@@ -3,6 +3,15 @@
 import { defaultCache } from '@serwist/next/worker'
 import type { PrecacheEntry, SerwistGlobalConfig, RuntimeCaching } from 'serwist'
 import { CacheFirst, ExpirationPlugin, NetworkFirst, Serwist } from 'serwist'
+import {
+  SW_CACHE,
+  OFFLINE_FALLBACK_URL,
+  isAlertsRequest,
+  isDocumentRequest,
+  isKnowYourRightsRequest,
+  isStaleCache,
+  isTranslationRequest,
+} from '@/lib/sw-routes'
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -12,44 +21,42 @@ declare global {
 
 declare const self: ServiceWorkerGlobalScope
 
-const DAY = 60 * 60 * 24
-
 /**
  * Offline caching for ICEwhistle.
  *
- * This app is used by people who may have no signal - in a basement, a
- * detention waiting room, or on a prepaid plan that has run out - so the
- * rights guidance, the translations and the offline page all have to survive
- * without a network.
- *
- * Migrated from next-pwa, which is unmaintained and does not work past
- * Next 14. The caching rules below are carried over one for one.
+ * The routing predicates live in `@/lib/sw-routes` so they can be unit
+ * tested; a worker file cannot be. Migrated from next-pwa, which is
+ * unmaintained and does not work past Next 14.
  */
 const appCache: RuntimeCaching[] = [
   {
-    // Every language file, so someone can switch language with no connection.
-    matcher: ({ url }) => /\/locales\/.*\.json$/.test(url.pathname),
+    matcher: ({ url }) => isTranslationRequest(url),
     handler: new CacheFirst({
-      cacheName: 'translations',
+      cacheName: SW_CACHE.translations.name,
       plugins: [
-        new ExpirationPlugin({ maxEntries: 50, maxAgeSeconds: 30 * DAY }),
+        new ExpirationPlugin({
+          maxEntries: SW_CACHE.translations.maxEntries,
+          maxAgeSeconds: SW_CACHE.translations.maxAgeSeconds,
+        }),
       ],
     }),
   },
   {
-    // Know-your-rights and resources pages.
-    matcher: ({ url }) => /\/(rights|resources)/.test(url.pathname),
+    matcher: ({ url }) => isKnowYourRightsRequest(url),
     handler: new CacheFirst({
-      cacheName: 'kyr-content',
-      plugins: [new ExpirationPlugin({ maxAgeSeconds: 7 * DAY })],
+      cacheName: SW_CACHE.knowYourRights.name,
+      plugins: [
+        new ExpirationPlugin({
+          maxAgeSeconds: SW_CACHE.knowYourRights.maxAgeSeconds,
+        }),
+      ],
     }),
   },
   {
-    // Alerts are time sensitive, so the network wins when it is reachable.
-    matcher: ({ url }) => /\/api\/alerts/.test(url.pathname),
+    matcher: ({ url }) => isAlertsRequest(url),
     handler: new NetworkFirst({
-      cacheName: 'alerts',
-      networkTimeoutSeconds: 10,
+      cacheName: SW_CACHE.alerts.name,
+      networkTimeoutSeconds: SW_CACHE.alerts.networkTimeoutSeconds,
     }),
   },
   ...defaultCache,
@@ -64,11 +71,29 @@ const serwist = new Serwist({
   fallbacks: {
     entries: [
       {
-        url: '/offline',
-        matcher: ({ request }) => request.destination === 'document',
+        url: OFFLINE_FALLBACK_URL,
+        matcher: ({ request }) => isDocumentRequest(request),
       },
     ],
   },
 })
 
 serwist.addEventListeners()
+
+/**
+ * Remove caches left by next-pwa, which this worker replaced.
+ *
+ * They are never read again but still take up storage on the device of anyone
+ * who installed the app before the migration. Runs once on activation, after
+ * Serwist has set up its own caches, and never touches a cache this worker
+ * owns.
+ */
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((names) =>
+      Promise.all(
+        names.filter(isStaleCache).map((name) => caches.delete(name))
+      )
+    )
+  )
+})

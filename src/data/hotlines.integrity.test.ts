@@ -73,14 +73,30 @@ describe('every hotline is identifiable', () => {
     expect(HOTLINES.filter((h) => !h.languages?.length).map(describeEntry)).toEqual([])
   })
 
-  it('offers Spanish wherever it lists any language', () => {
-    const noSpanish = HOTLINES.filter(
-      (h) => !h.languages.some((l) => /^(es|spanish|español)$/i.test(l))
+  it('offers Spanish on every national hotline', () => {
+    // Spanish is the second language of this audience. A national line that
+    // cannot serve a Spanish speaker is a gap worth failing on, rather than a
+    // statistic to note. Regional lines are allowed to be English-only, since
+    // some serve communities with different second languages.
+    const nationalWithoutSpanish = HOTLINES.filter(
+      (h) =>
+        h.type === 'national' &&
+        !h.languages.some((l) => /^(es|spanish|español)$/i.test(l))
     )
 
-    // Not every line is bilingual; this records which are English-only so the
-    // gap is visible rather than accidental.
-    expect(noSpanish.length).toBeLessThan(HOTLINES.length)
+    expect(nationalWithoutSpanish.map(describeEntry)).toEqual([])
+  })
+
+  it('records which regional lines are English-only, so the gap is visible', () => {
+    const englishOnly = HOTLINES.filter(
+      (h) =>
+        h.type !== 'national' &&
+        !h.languages.some((l) => /^(es|spanish|español)$/i.test(l))
+    )
+
+    // Not an assertion about what is correct - a snapshot of the current gap.
+    // If this grows, someone should notice.
+    expect(englishOnly.length).toBeLessThanOrEqual(5)
   })
 })
 
