@@ -2,9 +2,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AppHeader } from './AppHeader'
-import { track } from '@vercel/analytics'
-
-const mockTrack = vi.mocked(track)
 
 const mockPWA = {
   canInstall: false,
@@ -103,28 +100,6 @@ describe('AppHeader iOS instructions', () => {
     await userEvent.click(installButton()!)
 
     expect(mockPWA.promptInstall).not.toHaveBeenCalled()
-  })
-
-  it('reports that the iOS hint was shown', async () => {
-    render(<AppHeader />)
-
-    await userEvent.click(installButton()!)
-
-    expect(mockTrack).toHaveBeenCalledWith('pwa_install_prompt_shown', {
-      platform: 'ios',
-    })
-  })
-
-  it('reports a dismissal when the steps are closed', async () => {
-    render(<AppHeader />)
-    await userEvent.click(installButton()!)
-
-    await userEvent.click(screen.getByRole('button', { name: /got it/i }))
-
-    expect(mockTrack).toHaveBeenCalledWith('pwa_install_prompt_response', {
-      platform: 'ios',
-      outcome: 'dismissed',
-    })
   })
 
   it('closes the steps after dismissal', async () => {

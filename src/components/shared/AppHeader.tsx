@@ -9,7 +9,6 @@ import { Moon, Sun, Download, Share, Plus, ChevronDown, Check } from 'lucide-rea
 import { useTheme } from '@/hooks/use-theme'
 import { useLanguage, LANGUAGE_META, SUPPORTED_LANGUAGES } from '@/hooks/use-language'
 import { usePWAInstall } from '@/hooks/use-pwa-install'
-import { trackIosInstallHintDismissed, trackIosInstallHintShown } from '@/lib/analytics'
 
 export function AppHeader() {
   const { toggleTheme, isDark, mounted } = useTheme()
@@ -32,13 +31,11 @@ export function AppHeader() {
     if (canInstall) {
       await promptInstall()
     } else if (isIOS) {
-      trackIosInstallHintShown()
       setShowIOSModal(true)
     }
   }
 
   const closeIOSModal = () => {
-    trackIosInstallHintDismissed()
     setShowIOSModal(false)
   }
 

@@ -14,12 +14,6 @@ import { LegalDisclaimer } from '@/components/shared/LegalDisclaimer'
 import { getHotlinesForZip, getLocationDisplay, hasLocalResources } from '@/data/hotlines'
 import { ZipPromptCard } from '@/components/shared/ZipPromptCard'
 import {
-  trackEmergencyButtonClick,
-  trackHotlineCallClick,
-  trackZipCodeEntered,
-  type EmergencyEntryPoint,
-} from '@/lib/analytics'
-import {
   AlertTriangle,
   Search,
   Phone,
@@ -39,6 +33,9 @@ import {
   Sparkles,
   MapPin,
 } from 'lucide-react'
+
+/** Which of the three emergency entry points on the home screen was tapped. */
+type EmergencyEntryPoint = 'near' | 'vehicle' | 'taken'
 
 export default function Home() {
   const router = useRouter()
@@ -66,7 +63,6 @@ export default function Home() {
 
   const handleZipSubmit = (zipCode: string) => {
     updateZip(zipCode)
-    trackZipCodeEntered() // Track for social proof (not the actual ZIP)
   }
 
   const handleSearch = (e: React.FormEvent) => {
@@ -77,9 +73,6 @@ export default function Home() {
   }
 
   const handleEmergencyClick = (type: EmergencyEntryPoint) => {
-    // Track which entry point was used, not just that one of them was
-    trackEmergencyButtonClick(type)
-
     // For "ICE Is Near Me", show recording modal first
     if (type === 'near') {
       setShowRecordingModal(true)

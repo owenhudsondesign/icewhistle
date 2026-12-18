@@ -1,9 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
-import { track } from '@vercel/analytics'
 import { usePWAInstall } from './use-pwa-install'
-
-const mockTrack = vi.mocked(track)
 
 /** Builds the beforeinstallprompt event Chrome fires, with a stubbed choice. */
 const installPromptEvent = (outcome: 'accepted' | 'dismissed') => {
@@ -49,18 +46,6 @@ describe('usePWAInstall - already installed', () => {
     await waitFor(() => expect(result.current.isInstalled).toBe(true))
   })
 
-  it('reports a standalone session for measurement', async () => {
-    setStandalone(true)
-
-    renderHook(() => usePWAInstall())
-
-    await waitFor(() =>
-      expect(mockTrack).toHaveBeenCalledWith('pwa_session_standalone', {
-        platform: 'android_or_desktop',
-      })
-    )
-  })
-
   it('does not offer an install when already installed', async () => {
     setStandalone(true)
 
@@ -89,20 +74,6 @@ describe('usePWAInstall - iOS', () => {
     delete (navigator as { standalone?: boolean }).standalone
   })
 
-  it('reports an iOS standalone session tagged as ios', async () => {
-    setUserAgent(IPHONE_UA)
-    Object.defineProperty(navigator, 'standalone', { value: true, configurable: true })
-
-    renderHook(() => usePWAInstall())
-
-    await waitFor(() =>
-      expect(mockTrack).toHaveBeenCalledWith('pwa_session_standalone', {
-        platform: 'ios',
-      })
-    )
-    delete (navigator as { standalone?: boolean }).standalone
-  })
-
   it('never reports canInstall on iOS, since there is no install API', async () => {
     setUserAgent(IPHONE_UA)
 
@@ -124,59 +95,10 @@ describe('usePWAInstall - native prompt', () => {
     await waitFor(() => expect(result.current.canInstall).toBe(true))
   })
 
-  it('reports availability exactly once even if the browser re-fires', async () => {
-    const { result } = renderHook(() => usePWAInstall())
-
-    act(() => {
-      window.dispatchEvent(installPromptEvent('accepted'))
-      window.dispatchEvent(installPromptEvent('accepted'))
-      window.dispatchEvent(installPromptEvent('accepted'))
-    })
-
-    await waitFor(() => expect(result.current.canInstall).toBe(true))
-    expect(
-      mockTrack.mock.calls.filter(([name]) => name === 'pwa_install_available')
-    ).toHaveLength(1)
-  })
-
   it('returns false from promptInstall when nothing is deferred', async () => {
     const { result } = renderHook(() => usePWAInstall())
 
     await expect(result.current.promptInstall()).resolves.toBe(false)
-  })
-
-  it('records an accepted choice', async () => {
-    const { result } = renderHook(() => usePWAInstall())
-    act(() => {
-      window.dispatchEvent(installPromptEvent('accepted'))
-    })
-    await waitFor(() => expect(result.current.canInstall).toBe(true))
-
-    await act(async () => {
-      await result.current.promptInstall()
-    })
-
-    expect(mockTrack).toHaveBeenCalledWith('pwa_install_prompt_response', {
-      platform: 'native',
-      outcome: 'accepted',
-    })
-  })
-
-  it('records a dismissed choice', async () => {
-    const { result } = renderHook(() => usePWAInstall())
-    act(() => {
-      window.dispatchEvent(installPromptEvent('dismissed'))
-    })
-    await waitFor(() => expect(result.current.canInstall).toBe(true))
-
-    await act(async () => {
-      await result.current.promptInstall()
-    })
-
-    expect(mockTrack).toHaveBeenCalledWith('pwa_install_prompt_response', {
-      platform: 'native',
-      outcome: 'dismissed',
-    })
   })
 
   it('marks the app installed after the user accepts', async () => {
@@ -207,31 +129,24 @@ describe('usePWAInstall - native prompt', () => {
     expect(result.current.isInstalled).toBe(false)
   })
 
-  it('counts an appinstalled event once per device', async () => {
-    renderHook(() => usePWAInstall())
+  it('marks the app installed when the browser reports an install', async () => {
+    const { result } = renderHook(() => usePWAInstall())
 
     act(() => {
       window.dispatchEvent(new Event('appinstalled'))
-      window.dispatchEvent(new Event('appinstalled'))
     })
 
-    await waitFor(() =>
-      expect(
-        mockTrack.mock.calls.filter(([name]) => name === 'pwa_installed')
-      ).toHaveLength(1)
-    )
+    await waitFor(() => expect(result.current.isInstalled).toBe(true))
   })
 
   it('stops listening once unmounted', async () => {
-    const { unmount } = renderHook(() => usePWAInstall())
+    const { result, unmount } = renderHook(() => usePWAInstall())
     unmount()
 
     act(() => {
       window.dispatchEvent(installPromptEvent('accepted'))
     })
 
-    expect(
-      mockTrack.mock.calls.filter(([name]) => name === 'pwa_install_available')
-    ).toHaveLength(0)
+    expect(result.current.canInstall).toBe(false)
   })
 })
